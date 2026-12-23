@@ -6,6 +6,7 @@ import {
   getPromptById
 } from "@/db/dexie/helpers"
 import useBackgroundMessage from "@/hooks/useBackgroundMessage"
+import { useClipMessage } from "@/features/clipper/useClipMessage"
 import { useMigration } from "@/hooks/useMigration"
 import { useSmartScroll } from "@/hooks/useSmartScroll"
 import {
@@ -80,6 +81,7 @@ const SidepanelChat = () => {
     })
   })
   const bgMsg = useBackgroundMessage()
+  useClipMessage()
 
   const setRecentMessagesOnLoad = async () => {
     const isEnabled = await copilotResumeLastChat()

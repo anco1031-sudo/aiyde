@@ -1,5 +1,6 @@
 import { getOllamaURL, isOllamaRunning } from "../services/ollama"
 import { browser } from "wxt/browser"
+import { retry } from "@/utils/retry"
 import { clearBadge, streamDownload, cancelDownload } from "@/utils/pull-ollama"
 import { Storage } from "@plasmohq/storage"
 import { getInitialConfig } from "@/services/action"
@@ -136,6 +137,24 @@ export default defineBackground({
 
         // Create custom copilot menus
         await createCustomCopilotMenus()
+
+        browser.contextMenus.create({
+          id: "clip-to-aiy-pa",
+          title: "Clip to Aiy",
+          contexts: ["selection"]
+        })
+        for (const [id, title] of [
+          ["clip-both-pa", "Knowledge + Obsidian"],
+          ["clip-knowledge-pa", "Knowledge only"],
+          ["clip-obsidian-pa", "Obsidian only"]
+        ] as const) {
+          browser.contextMenus.create({
+            id,
+            parentId: "clip-to-aiy-pa",
+            title,
+            contexts: ["selection"]
+          })
+        }
       } catch (error) {
         console.error("Error in initLogic:", error)
       }
@@ -229,6 +248,26 @@ export default defineBackground({
     }
 
     browser.contextMenus.onClicked.addListener(async (info, tab) => {
+      const clipTargets: Record<string, "both" | "knowledge" | "obsidian"> = {
+        "clip-both-pa": "both",
+        "clip-knowledge-pa": "knowledge",
+        "clip-obsidian-pa": "obsidian"
+      }
+      if (typeof info.menuItemId === "string" && clipTargets[info.menuItemId]) {
+        await chrome.sidePanel.open({ tabId: tab!.id! })
+        const payload = {
+          from: "background",
+          type: "clip",
+          text: info.selectionText ?? "",
+          payload: {
+            target: clipTargets[info.menuItemId],
+            url: info.pageUrl,
+            title: tab?.title ?? ""
+          }
+        }
+        void retry(() => browser.runtime.sendMessage(payload)).catch(() => {})
+        return
+      }
       if (info.menuItemId === "open-side-panel-pa") {
         chrome.sidePanel.open({
           tabId: tab.id!
