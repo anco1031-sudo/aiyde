@@ -11,6 +11,7 @@ import {
   BrainIcon,
   MousePointerClickIcon,
   PlugZapIcon,
+  ScissorsIcon,
 } from "lucide-react"
 import { useTranslation } from "react-i18next"
 import { Link, useLocation } from "react-router-dom"
@@ -111,6 +112,12 @@ export const SettingsLayout = ({ children }: { children: React.ReactNode }) => {
                       </div>
                     }
                     icon={BlocksIcon}
+                    current={location.pathname}
+                  />
+                  <LinkComponent
+                    href="/settings/clipper"
+                    name={t("clipper.title")}
+                    icon={ScissorsIcon}
                     current={location.pathname}
                   />
                   <LinkComponent

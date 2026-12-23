@@ -667,5 +667,16 @@
       "label": "Enable Memory Tool"
     }
   },
-  "mermaid": "Mermaid"
+  "mermaid": "Mermaid",
+  "clipper": {
+    "title": "Clipper",
+    "help": "Clip selections from any page into your Knowledge Base and your Obsidian vault (via the Local REST API plugin).",
+    "url": "Obsidian REST API URL",
+    "apiKey": "API Key",
+    "apiKeyPlaceholder": "Paste the key from the Local REST API plugin settings",
+    "folder": "Target folder in the vault",
+    "testConnection": "Test connection",
+    "testSuccess": "Vault reachable — test note written",
+    "testError": "Could not write to the vault"
+  }
 }
