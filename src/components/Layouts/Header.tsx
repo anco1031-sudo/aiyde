@@ -4,6 +4,7 @@ import {
   ChevronLeft,
   ChevronRight,
   CogIcon,
+  Columns2,
   ComputerIcon,
   GithubIcon,
   PanelLeftIcon,
@@ -249,6 +250,13 @@ export const Header: React.FC<Props> = ({
                 className="!text-gray-500 hidden lg:block dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
                 <GithubIcon className="w-6 h-6" />
               </a>
+            </Tooltip>
+            <Tooltip title={t("compare.title")}>
+              <NavLink
+                to="/compare"
+                className="!text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                <Columns2 className="w-6 h-6" />
+              </NavLink>
             </Tooltip>
             <Tooltip title={t("settings")}>
               <NavLink

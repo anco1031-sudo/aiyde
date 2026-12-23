@@ -42,6 +42,27 @@ test("runCompare streams each model into its own column", async () => {
   assert.deepEqual(seen, { a: "12", b: "x" })
 })
 
+test("runCompare passes the abort signal to the model stream", async () => {
+  const controller = new AbortController()
+  let seenSignal: AbortSignal | undefined
+  await runCompare({
+    prompt: "hi",
+    models: ["a"],
+    signal: controller.signal,
+    getModel: async () => ({
+      stream: async function* (_messages: any[], config?: any) {
+        seenSignal = config?.signal
+        yield { content: "x" }
+      }
+    }),
+    buildMessages: () => [],
+    onChunk: () => {},
+    onDone: () => {},
+    onError: () => {}
+  })
+  assert.equal(seenSignal, controller.signal)
+})
+
 test("runCompare reports a failing model without cancelling the others", async () => {
   const done: string[] = []
   const errors: string[] = []

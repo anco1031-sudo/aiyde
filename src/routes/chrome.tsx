@@ -7,6 +7,7 @@ import OptionOllamaSettings from "./options-settings-ollama"
 import OptionShare from "./option-settings-share"
 import OptionKnowledgeBase from "./option-settings-knowledge"
 import OptionClipper from "./option-settings-clipper"
+import OptionCompare from "./option-compare"
 import OptionAbout from "./option-settings-about"
 import SidepanelChat from "./sidepanel-chat"
 import SidepanelSettings from "./sidepanel-settings"
@@ -24,6 +25,7 @@ export const OptionRoutingChrome = () => {
   return (
     <Routes>
       <Route path="/" element={<OptionIndex />} />
+      <Route path="/compare" element={<OptionCompare />} />
       <Route path="/settings" element={<OptionSettings />} />
       <Route path="/settings/model" element={<OptionModal />} />
       <Route path="/settings/prompt" element={<OptionPrompt />} />
@@ -47,6 +49,7 @@ export const SidepanelRoutingChrome = () => {
   return (
     <Routes>
       <Route path="/" element={<SidepanelChat />} />
+      <Route path="/compare" element={<OptionCompare />} />
       <Route path="/settings" element={<SidepanelSettings />} />
       <Route path="/settings/openai" element={<SidepanelSettingsOpenAI />} />
       <Route path="/settings/model" element={<SidepanelSettingsModel />} />

@@ -28,5 +28,12 @@
     },
     "chatSaved": "Chat Saved",
     "temporaryChatSavedSuccessfully": "Your temporary chat has been saved successfully",
-    "failedToSaveTemporaryChat": "Failed to save temporary chat. Please try again."
+    "failedToSaveTemporaryChat": "Failed to save temporary chat. Please try again.",
+    "compare": {
+        "title": "Compare models",
+        "pickModels": "Pick 2-3 models",
+        "promptPlaceholder": "Ask all selected models at once",
+        "run": "Run",
+        "stop": "Stop"
+    }
 }
