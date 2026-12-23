@@ -6,7 +6,8 @@ const storage = new Storage({ area: "local" })
 export const CLIPPER_STORAGE_KEYS = {
   url: "obsidianUrl",
   apiKey: "obsidianApiKey",
-  folder: "obsidianFolder"
+  folder: "obsidianFolder",
+  enabled: "obsidianClipEnabled"
 } as const
 
 export const DEFAULT_OBSIDIAN_CONFIG: ObsidianConfig = {
@@ -20,3 +21,6 @@ export const getObsidianConfig = async (): Promise<ObsidianConfig> => ({
   apiKey: (await storage.get<string>(CLIPPER_STORAGE_KEYS.apiKey)) || "",
   folder: (await storage.get<string>(CLIPPER_STORAGE_KEYS.folder)) || DEFAULT_OBSIDIAN_CONFIG.folder
 })
+
+export const isObsidianClipEnabled = async (): Promise<boolean> =>
+  (await storage.get<boolean>(CLIPPER_STORAGE_KEYS.enabled)) ?? true

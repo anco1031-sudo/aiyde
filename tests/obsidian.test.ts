@@ -5,7 +5,8 @@ import {
   clippingFilename,
   sanitizeFilename,
   vaultPath,
-  writeVaultNote
+  writeVaultNote,
+  writeVaultNoteWithRetry
 } from "../src/services/obsidian.ts"
 
 test("sanitizeFilename replaces characters Obsidian forbids in note names", () => {
@@ -75,4 +76,36 @@ test("writeVaultNote throws with the status when the API rejects", async () => {
     () => writeVaultNote({ url: "http://x", apiKey: "", folder: "f" }, "f/a.md", "hi", fakeFetch as any),
     /401/
   )
+})
+
+test("writeVaultNoteWithRetry retries a transient failure", async () => {
+  let calls = 0
+  const flaky = async () => {
+    calls++
+    return calls < 2 ? ({ ok: false, status: 503 } as any) : ({ ok: true, status: 200 } as any)
+  }
+  await writeVaultNoteWithRetry(
+    { url: "http://x", apiKey: "", folder: "f" },
+    "f/a.md",
+    "hi",
+    { fetchImpl: flaky as any, sleep: async () => {} }
+  )
+  assert.equal(calls, 2)
+})
+
+test("writeVaultNoteWithRetry rethrows after the last attempt", async () => {
+  let calls = 0
+  const down = async () => {
+    calls++
+    return { ok: false, status: 500 } as any
+  }
+  await assert.rejects(
+    () =>
+      writeVaultNoteWithRetry({ url: "http://x", apiKey: "", folder: "f" }, "f/a.md", "hi", {
+        fetchImpl: down as any,
+        sleep: async () => {}
+      }),
+    /500/
+  )
+  assert.equal(calls, 2)
 })

@@ -677,6 +677,8 @@
     "folder": "Target folder in the vault",
     "testConnection": "Test connection",
     "testSuccess": "Vault reachable — test note written",
-    "testError": "Could not write to the vault"
+    "testError": "Could not write to the vault",
+    "enabled": "Write clips to Obsidian",
+    "enabledHelp": "Turn off to keep clips in the Knowledge Base only."
   }
 }

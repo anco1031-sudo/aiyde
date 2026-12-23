@@ -70,3 +70,31 @@ export const writeVaultNote = async (
     throw new Error(`Obsidian REST API answered ${response.status}`)
   }
 }
+
+export const writeVaultNoteWithRetry = async (
+  config: ObsidianConfig,
+  path: string,
+  content: string,
+  {
+    attempts = 2,
+    delayMs = 300,
+    fetchImpl = fetch,
+    sleep
+  }: {
+    attempts?: number
+    delayMs?: number
+    fetchImpl?: typeof fetch
+    sleep?: (ms: number) => Promise<void>
+  } = {}
+): Promise<void> => {
+  let lastError: unknown
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    try {
+      return await writeVaultNote(config, path, content, fetchImpl)
+    } catch (error) {
+      lastError = error
+      if (attempt < attempts) await (sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))))(delayMs)
+    }
+  }
+  throw lastError
+}

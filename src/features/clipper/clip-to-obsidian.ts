@@ -1,5 +1,5 @@
-import { buildClippingNote, clippingFilename, vaultPath, writeVaultNote } from "@/services/obsidian"
-import { getObsidianConfig } from "./clipper-settings"
+import { writeVaultNoteWithRetry, buildClippingNote, clippingFilename, vaultPath } from "@/services/obsidian"
+import { getObsidianConfig, isObsidianClipEnabled } from "./clipper-settings"
 
 export const clipTextToObsidian = async ({
   text,
@@ -12,11 +12,14 @@ export const clipTextToObsidian = async ({
   url: string
   clippedAt?: Date
 }): Promise<string> => {
+  if (!(await isObsidianClipEnabled())) {
+    throw new Error("Obsidian clipping is turned off in Settings → Clipper")
+  }
   const config = await getObsidianConfig()
   if (!config.apiKey) throw new Error("Set the Obsidian API key in Settings → Clipper")
 
   const filename = clippingFilename(clippedAt, title)
   const path = vaultPath(config.folder, filename)
-  await writeVaultNote(config, path, buildClippingNote({ text, title, url, clippedAt }))
+  await writeVaultNoteWithRetry(config, path, buildClippingNote({ text, title, url, clippedAt }))
   return path
 }

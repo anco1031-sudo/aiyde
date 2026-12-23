@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom"
+import OptionLayout from "~/components/Layouts/Layout"
 import OptionIndex from "./option-index"
 import OptionSettings from "./option-settings"
 import OptionModal from "./option-settings-model"
@@ -25,7 +26,7 @@ export const OptionRoutingChrome = () => {
   return (
     <Routes>
       <Route path="/" element={<OptionIndex />} />
-      <Route path="/compare" element={<OptionCompare />} />
+      <Route path="/compare" element={<OptionLayout><OptionCompare /></OptionLayout>} />
       <Route path="/settings" element={<OptionSettings />} />
       <Route path="/settings/model" element={<OptionModal />} />
       <Route path="/settings/prompt" element={<OptionPrompt />} />

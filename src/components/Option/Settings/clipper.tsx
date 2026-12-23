@@ -1,4 +1,4 @@
-import { Button, Input, message } from "antd"
+import { Button, Input, message, Switch } from "antd"
 import { useStorage } from "@plasmohq/storage/hook"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
@@ -13,6 +13,7 @@ export const ClipperSettings = () => {
   const [url, setUrl] = useStorage(CLIPPER_STORAGE_KEYS.url, DEFAULT_OBSIDIAN_CONFIG.url)
   const [apiKey, setApiKey] = useStorage(CLIPPER_STORAGE_KEYS.apiKey, "")
   const [folder, setFolder] = useStorage(CLIPPER_STORAGE_KEYS.folder, DEFAULT_OBSIDIAN_CONFIG.folder)
+  const [enabled, setEnabled] = useStorage(CLIPPER_STORAGE_KEYS.enabled, true)
   const [testing, setTesting] = useState(false)
 
   const testConnection = async () => {
@@ -67,6 +68,14 @@ export const ClipperSettings = () => {
         placeholder={DEFAULT_OBSIDIAN_CONFIG.folder}
         className="mb-6"
       />
+
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-medium">{t("clipper.enabled")}</p>
+          <p className="text-xs text-gray-500">{t("clipper.enabledHelp")}</p>
+        </div>
+        <Switch checked={enabled ?? true} onChange={(value) => setEnabled(value)} />
+      </div>
 
       <Button size="large" loading={testing} onClick={testConnection}>
         {t("clipper.testConnection")}
