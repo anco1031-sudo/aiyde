@@ -52,6 +52,8 @@ export default defineConfig({
 
   manifest: {
     version: "1.0.0",
+    key:
+      "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtn1/qrhVa3tQcg7/YMjlWzani6oD6DxAlqmVVrzyoKlriZdVo1QFWLjQnw/HCnJbaMJmiPlpVClRoMoNblcaxmdSQba2ZceTrRXb1W3F/FNzW1ZNgQpYQZhzsuZtzCuY7oTN4rMQ3I+2xpLqsfK5zYsbdqzqAvHiyZU3EZ0MAWTo+ft82mqiFo6IYX3gcuWtwNlM+M4+OUPPlQ7/GmGTcAzVMVWO8tZjAhxorWo0oifjdgx+azKlt4LdHZg3t6b9ofxemQbWE5GJzu1kj/Jl++Kx0zDMiDQxsgXM5LN4Yxgc327dHprvTbG03G+tmIKDfEQ4MnJkwY11s6BYdDP5pwIDAQAB",
     name:
       process.env.TARGET === "firefox"
         ? "Aiyde - Aiy's Assist for Local AI"
@@ -96,5 +98,6 @@ export default defineConfig({
       process.env.TARGET === "firefox"
         ? firefoxMV2Permissions
         : chromeMV3Permissions
-  }
+    // `key` pins the extension id but is not in WXT's manifest type
+  } as any
 }) as any
