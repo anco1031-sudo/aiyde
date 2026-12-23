@@ -1,5 +1,5 @@
+import { notification } from "antd"
 import { useEffect } from "react"
-import { toast } from "react-toastify"
 import { clipTextToKnowledge } from "./clip-to-knowledge"
 import { clipTextToObsidian } from "./clip-to-obsidian"
 
@@ -14,20 +14,29 @@ export const useClipMessage = () => {
     const listener = async (request: any) => {
       if (request?.from !== "background" || request?.type !== "clip") return
       const { text, payload } = request as { text: string; payload: ClipPayload }
+      if (!payload) return
       if (payload.target !== "obsidian") {
         try {
           await clipTextToKnowledge({ text, title: payload.title, url: payload.url })
-          toast.success("Saved to Knowledge")
+          notification.success({ message: "Saved to Knowledge", placement: "bottomRight" })
         } catch (error: any) {
-          toast.error(`Knowledge: ${error?.message ?? error}`)
+          notification.error({
+            message: "Knowledge clip failed",
+            description: String(error?.message ?? error),
+            placement: "bottomRight"
+          })
         }
       }
       if (payload.target !== "knowledge") {
         try {
           const path = await clipTextToObsidian({ text, title: payload.title, url: payload.url })
-          toast.success(`Saved to Obsidian: ${path}`)
+          notification.success({ message: "Saved to Obsidian", description: path, placement: "bottomRight" })
         } catch (error: any) {
-          toast.warn(`Obsidian: ${error?.message ?? error}`)
+          notification.warning({
+            message: "Obsidian clip failed",
+            description: String(error?.message ?? error),
+            placement: "bottomRight"
+          })
         }
       }
     }
