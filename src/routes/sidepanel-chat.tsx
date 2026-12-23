@@ -192,7 +192,7 @@ const SidepanelChat = () => {
   }, [defaultChatWithWebsite, sidepanelTemporaryChat])
 
   React.useEffect(() => {
-    if (bgMsg && !streaming) {
+    if (bgMsg && !streaming && bgMsg.type !== "clip") {
       if (selectedModel) {
         if (bgMsg.type === "yt_summarize") {
           onSubmit({
