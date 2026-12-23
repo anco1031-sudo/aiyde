@@ -1,7 +1,8 @@
 import { Storage } from "@plasmohq/storage"
 import type { ObsidianConfig } from "@/services/obsidian"
 
-const storage = new Storage({ area: "local" })
+// same default area as the useStorage hook that the settings page writes with
+const storage = new Storage()
 
 export const CLIPPER_STORAGE_KEYS = {
   url: "obsidianUrl",
