@@ -443,7 +443,7 @@
       },
       "globalEnable": {
         "label": "Enable or Disable Ollama Integration Globally",
-        "warning": "By disabling Ollama integration globally, Page Assist won't fetch models from Ollama. You can still add Ollama instance from the <anchor>OpenAI compatible API</anchor> section which will work fine."
+        "warning": "By disabling Ollama integration globally, Aiyde won't fetch models from Ollama. You can still add Ollama instance from the <anchor>OpenAI compatible API</anchor> section which will work fine."
       },
       "advanced": {
         "label": "Advance Ollama URL Configuration",
@@ -469,7 +469,7 @@
             "placeholder": "Bearer token"
           }
         },
-        "help": "If you have connection issues with Ollama on Page Assist, you can configure a custom origin URL. To learn more about the configuration, <anchor>click here</anchor>."
+        "help": "If you have connection issues with Ollama on Aiyde, you can configure a custom origin URL. To learn more about the configuration, <anchor>click here</anchor>."
       }
     }
   },
@@ -538,7 +538,7 @@
       },
       "transportNotice": {
         "title": "Transport support",
-        "description": "Page Assist supports Streamable HTTP MCP servers only. Legacy SSE endpoints such as /sse or /messages?sessionId=... are not supported."
+        "description": "Aiyde supports Streamable HTTP MCP servers only. Legacy SSE endpoints such as /sse or /messages?sessionId=... are not supported."
       },
       "auth": {
         "label": "Authentication"
@@ -585,16 +585,16 @@
       "validated": "Loaded {{count}} MCP tools",
       "toolsRefreshed": "Refreshed tools for {{name}}",
       "validationFailedTitle": "MCP validation failed",
-      "storageBlockedTitle": "Page Assist can't save data",
+      "storageBlockedTitle": "Aiyde can't save data",
       "storageBlockedDescription": "Firefox Private Mode does not support saving data to IndexedDB. Please manage MCP servers from a normal window."
     }
   },
   "about": {
     "title": "About",
     "heading": "About",
-    "chromeVersion": "Page Assist Version",
+    "chromeVersion": "Aiyde Version",
     "ollamaVersion": "Ollama Version",
-    "support": "You can support the Page Assist project by donating or sponsoring through the following platforms:",
+    "support": "You can support the Aiyde project by donating or sponsoring through the following platforms:",
     "koFi": "Support on Ko-fi",
     "githubSponsor": "Sponsor on GitHub",
     "githubRepo": "GitHub Repository"
